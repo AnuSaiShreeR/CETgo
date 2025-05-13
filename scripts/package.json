@@ -1,0 +1,13 @@
+{
+  "name": "cetgo-db-scripts",
+  "version": "1.0.0",
+  "description": "Database scripts for CETgo app",
+  "scripts": {
+    "migrate": "node migrate.js",
+    "seed": "node seed.js"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.0",
+    "ws": "^8.18.2"
+  }
+}
