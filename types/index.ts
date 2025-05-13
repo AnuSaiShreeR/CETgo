@@ -6,6 +6,7 @@ export type RootStackParamList = {
   RoundOnePredictor: undefined;
   FindYourFit: undefined;
   MistakesToAvoid: undefined;
+  TestApi: undefined;
 };
 
 export interface College {

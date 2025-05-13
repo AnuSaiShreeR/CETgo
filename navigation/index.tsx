@@ -12,6 +12,7 @@ import SignupScreen from '../screens/SignupScreen';
 import RoundOnePredictor from '../screens/RoundOnePredictor';
 import FindYourFit from '../screens/FindYourFit';
 import MistakesToAvoid from '../screens/MistakesToAvoid';
+import TestApiScreen from '../screens/TestApiScreen';
 import { COLORS } from '../utils/theme';
 
 const Stack = createStackNavigator<RootStackParamList>();
@@ -78,6 +79,14 @@ const Navigation = () => {
           component={MistakesToAvoid}
           options={{ 
             title: 'Mistakes to Avoid',
+            headerBackTitle: 'Back'
+          }}
+        />
+        <Stack.Screen 
+          name="TestApi" 
+          component={TestApiScreen}
+          options={{ 
+            title: 'API Test',
             headerBackTitle: 'Back'
           }}
         />

@@ -146,6 +146,20 @@ const LandingScreen: React.FC<LandingScreenProps> = ({ navigation }) => {
             </Text>
           </Card>
         </TouchableOpacity>
+
+        <TouchableOpacity 
+          style={styles.featureCard}
+          onPress={() => handleFeatureCardPress('TestApi', false)}
+          activeOpacity={0.8}
+        >
+          <Card variant="elevated" style={styles.featureCardInner}>
+            <Feather name="database" size={32} color={COLORS.primary} />
+            <Text style={styles.featureTitle}>API Test</Text>
+            <Text style={styles.featureDescription}>
+              Test the database connection and view data from API
+            </Text>
+          </Card>
+        </TouchableOpacity>
       </View>
       
       {/* Login Prompt Section */}
