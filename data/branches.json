@@ -1,0 +1,52 @@
+[
+  {
+    "id": "1",
+    "name": "Computer Science and Engineering",
+    "code": "CSE"
+  },
+  {
+    "id": "2",
+    "name": "Information Science and Engineering",
+    "code": "ISE"
+  },
+  {
+    "id": "3",
+    "name": "Electronics and Communication Engineering",
+    "code": "ECE"
+  },
+  {
+    "id": "4",
+    "name": "Mechanical Engineering",
+    "code": "ME"
+  },
+  {
+    "id": "5",
+    "name": "Electrical and Electronics Engineering",
+    "code": "EEE"
+  },
+  {
+    "id": "6",
+    "name": "Civil Engineering",
+    "code": "CIVIL"
+  },
+  {
+    "id": "7",
+    "name": "Chemical Engineering",
+    "code": "CHE"
+  },
+  {
+    "id": "8",
+    "name": "Aerospace Engineering",
+    "code": "AE"
+  },
+  {
+    "id": "9",
+    "name": "Biotechnology",
+    "code": "BT"
+  },
+  {
+    "id": "10",
+    "name": "Artificial Intelligence and Machine Learning",
+    "code": "AIML"
+  }
+]

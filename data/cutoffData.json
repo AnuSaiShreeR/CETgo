@@ -1,0 +1,170 @@
+[
+  {
+    "collegeId": "1",
+    "branchId": "1",
+    "categoryId": "1",
+    "quotaId": "1",
+    "year": 2022,
+    "cutoffRank": 120
+  },
+  {
+    "collegeId": "1",
+    "branchId": "2",
+    "categoryId": "1",
+    "quotaId": "1",
+    "year": 2022,
+    "cutoffRank": 340
+  },
+  {
+    "collegeId": "1",
+    "branchId": "3",
+    "categoryId": "1",
+    "quotaId": "1",
+    "year": 2022,
+    "cutoffRank": 650
+  },
+  {
+    "collegeId": "2",
+    "branchId": "1",
+    "categoryId": "1",
+    "quotaId": "1",
+    "year": 2022,
+    "cutoffRank": 220
+  },
+  {
+    "collegeId": "2",
+    "branchId": "2",
+    "categoryId": "1",
+    "quotaId": "1",
+    "year": 2022,
+    "cutoffRank": 450
+  },
+  {
+    "collegeId": "3",
+    "branchId": "1",
+    "categoryId": "1",
+    "quotaId": "1",
+    "year": 2022,
+    "cutoffRank": 320
+  },
+  {
+    "collegeId": "3",
+    "branchId": "3",
+    "categoryId": "1",
+    "quotaId": "1",
+    "year": 2022,
+    "cutoffRank": 800
+  },
+  {
+    "collegeId": "4",
+    "branchId": "1",
+    "categoryId": "1",
+    "quotaId": "1",
+    "year": 2022,
+    "cutoffRank": 500
+  },
+  {
+    "collegeId": "5",
+    "branchId": "1",
+    "categoryId": "1",
+    "quotaId": "1",
+    "year": 2022,
+    "cutoffRank": 180
+  },
+  {
+    "collegeId": "1",
+    "branchId": "1",
+    "categoryId": "2",
+    "quotaId": "1",
+    "year": 2022,
+    "cutoffRank": 850
+  },
+  {
+    "collegeId": "1",
+    "branchId": "1",
+    "categoryId": "3",
+    "quotaId": "1",
+    "year": 2022,
+    "cutoffRank": 1200
+  },
+  {
+    "collegeId": "1",
+    "branchId": "1",
+    "categoryId": "4",
+    "quotaId": "1",
+    "year": 2022,
+    "cutoffRank": 600
+  },
+  {
+    "collegeId": "2",
+    "branchId": "1",
+    "categoryId": "2",
+    "quotaId": "1",
+    "year": 2022,
+    "cutoffRank": 1100
+  },
+  {
+    "collegeId": "1",
+    "branchId": "1",
+    "categoryId": "1",
+    "quotaId": "2",
+    "year": 2022,
+    "cutoffRank": 380
+  },
+  {
+    "collegeId": "1",
+    "branchId": "10",
+    "categoryId": "1",
+    "quotaId": "1",
+    "year": 2022,
+    "cutoffRank": 280
+  },
+  {
+    "collegeId": "2",
+    "branchId": "10",
+    "categoryId": "1",
+    "quotaId": "1",
+    "year": 2022,
+    "cutoffRank": 420
+  },
+  {
+    "collegeId": "6",
+    "branchId": "1",
+    "categoryId": "1",
+    "quotaId": "1",
+    "year": 2022,
+    "cutoffRank": 720
+  },
+  {
+    "collegeId": "7",
+    "branchId": "1",
+    "categoryId": "1",
+    "quotaId": "1",
+    "year": 2022,
+    "cutoffRank": 950
+  },
+  {
+    "collegeId": "8",
+    "branchId": "1",
+    "categoryId": "1",
+    "quotaId": "1",
+    "year": 2022,
+    "cutoffRank": 1480
+  },
+  {
+    "collegeId": "9",
+    "branchId": "1",
+    "categoryId": "1",
+    "quotaId": "1",
+    "year": 2022,
+    "cutoffRank": 1850
+  },
+  {
+    "collegeId": "10",
+    "branchId": "1",
+    "categoryId": "1",
+    "quotaId": "1",
+    "year": 2022,
+    "cutoffRank": 2300
+  }
+]

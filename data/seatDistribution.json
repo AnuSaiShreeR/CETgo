@@ -1,0 +1,252 @@
+[
+  {
+    "collegeId": "1",
+    "data": [
+      {
+        "category": "GM",
+        "percentage": 50,
+        "color": "#3B82F6"
+      },
+      {
+        "category": "SC",
+        "percentage": 15,
+        "color": "#EF4444"
+      },
+      {
+        "category": "ST",
+        "percentage": 7.5,
+        "color": "#10B981"
+      },
+      {
+        "category": "OBC",
+        "percentage": 27.5,
+        "color": "#F97316"
+      }
+    ]
+  },
+  {
+    "collegeId": "2",
+    "data": [
+      {
+        "category": "GM",
+        "percentage": 48,
+        "color": "#3B82F6"
+      },
+      {
+        "category": "SC",
+        "percentage": 16,
+        "color": "#EF4444"
+      },
+      {
+        "category": "ST",
+        "percentage": 8,
+        "color": "#10B981"
+      },
+      {
+        "category": "OBC",
+        "percentage": 28,
+        "color": "#F97316"
+      }
+    ]
+  },
+  {
+    "collegeId": "3",
+    "data": [
+      {
+        "category": "GM",
+        "percentage": 52,
+        "color": "#3B82F6"
+      },
+      {
+        "category": "SC",
+        "percentage": 14,
+        "color": "#EF4444"
+      },
+      {
+        "category": "ST",
+        "percentage": 8,
+        "color": "#10B981"
+      },
+      {
+        "category": "OBC",
+        "percentage": 26,
+        "color": "#F97316"
+      }
+    ]
+  },
+  {
+    "collegeId": "4",
+    "data": [
+      {
+        "category": "GM",
+        "percentage": 50,
+        "color": "#3B82F6"
+      },
+      {
+        "category": "SC",
+        "percentage": 15,
+        "color": "#EF4444"
+      },
+      {
+        "category": "ST",
+        "percentage": 7,
+        "color": "#10B981"
+      },
+      {
+        "category": "OBC",
+        "percentage": 28,
+        "color": "#F97316"
+      }
+    ]
+  },
+  {
+    "collegeId": "5",
+    "data": [
+      {
+        "category": "GM",
+        "percentage": 55,
+        "color": "#3B82F6"
+      },
+      {
+        "category": "SC",
+        "percentage": 15,
+        "color": "#EF4444"
+      },
+      {
+        "category": "ST",
+        "percentage": 7,
+        "color": "#10B981"
+      },
+      {
+        "category": "OBC",
+        "percentage": 23,
+        "color": "#F97316"
+      }
+    ]
+  },
+  {
+    "collegeId": "6",
+    "data": [
+      {
+        "category": "GM",
+        "percentage": 48,
+        "color": "#3B82F6"
+      },
+      {
+        "category": "SC",
+        "percentage": 16,
+        "color": "#EF4444"
+      },
+      {
+        "category": "ST",
+        "percentage": 9,
+        "color": "#10B981"
+      },
+      {
+        "category": "OBC",
+        "percentage": 27,
+        "color": "#F97316"
+      }
+    ]
+  },
+  {
+    "collegeId": "7",
+    "data": [
+      {
+        "category": "GM",
+        "percentage": 51,
+        "color": "#3B82F6"
+      },
+      {
+        "category": "SC",
+        "percentage": 15,
+        "color": "#EF4444"
+      },
+      {
+        "category": "ST",
+        "percentage": 7,
+        "color": "#10B981"
+      },
+      {
+        "category": "OBC",
+        "percentage": 27,
+        "color": "#F97316"
+      }
+    ]
+  },
+  {
+    "collegeId": "8",
+    "data": [
+      {
+        "category": "GM",
+        "percentage": 50,
+        "color": "#3B82F6"
+      },
+      {
+        "category": "SC",
+        "percentage": 16,
+        "color": "#EF4444"
+      },
+      {
+        "category": "ST",
+        "percentage": 8,
+        "color": "#10B981"
+      },
+      {
+        "category": "OBC",
+        "percentage": 26,
+        "color": "#F97316"
+      }
+    ]
+  },
+  {
+    "collegeId": "9",
+    "data": [
+      {
+        "category": "GM",
+        "percentage": 49,
+        "color": "#3B82F6"
+      },
+      {
+        "category": "SC",
+        "percentage": 15,
+        "color": "#EF4444"
+      },
+      {
+        "category": "ST",
+        "percentage": 8,
+        "color": "#10B981"
+      },
+      {
+        "category": "OBC",
+        "percentage": 28,
+        "color": "#F97316"
+      }
+    ]
+  },
+  {
+    "collegeId": "10",
+    "data": [
+      {
+        "category": "GM",
+        "percentage": 50,
+        "color": "#3B82F6"
+      },
+      {
+        "category": "SC",
+        "percentage": 16,
+        "color": "#EF4444"
+      },
+      {
+        "category": "ST",
+        "percentage": 8,
+        "color": "#10B981"
+      },
+      {
+        "category": "OBC",
+        "percentage": 26,
+        "color": "#F97316"
+      }
+    ]
+  }
+]

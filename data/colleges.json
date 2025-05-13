@@ -1,0 +1,52 @@
+[
+  {
+    "id": "1",
+    "name": "R.V. College of Engineering, Bangalore",
+    "code": "RVCE"
+  },
+  {
+    "id": "2",
+    "name": "PES University, Bangalore",
+    "code": "PESU"
+  },
+  {
+    "id": "3",
+    "name": "BMS College of Engineering, Bangalore",
+    "code": "BMSCE"
+  },
+  {
+    "id": "4",
+    "name": "MS Ramaiah Institute of Technology, Bangalore",
+    "code": "MSRIT"
+  },
+  {
+    "id": "5",
+    "name": "National Institute of Technology Karnataka, Surathkal",
+    "code": "NITK"
+  },
+  {
+    "id": "6",
+    "name": "Bangalore Institute of Technology",
+    "code": "BIT"
+  },
+  {
+    "id": "7",
+    "name": "Visvesvaraya Technological University, Belagavi",
+    "code": "VTU"
+  },
+  {
+    "id": "8",
+    "name": "JSS Academy of Technical Education, Bangalore",
+    "code": "JSSATE"
+  },
+  {
+    "id": "9",
+    "name": "KLE Technological University, Hubli",
+    "code": "KLETU"
+  },
+  {
+    "id": "10",
+    "name": "Dayananda Sagar College of Engineering, Bangalore",
+    "code": "DSCE"
+  }
+]

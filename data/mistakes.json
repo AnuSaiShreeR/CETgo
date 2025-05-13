@@ -1,0 +1,38 @@
+[
+  {
+    "id": "1",
+    "title": "Not Researching Colleges Thoroughly",
+    "description": "Many students rely only on college rankings without exploring faculty quality, infrastructure, and placement records.",
+    "icon": "search"
+  },
+  {
+    "id": "2",
+    "title": "Ignoring Career Prospects",
+    "description": "Choosing a branch solely based on popularity without considering your aptitude and future job market demand.",
+    "icon": "trending-up"
+  },
+  {
+    "id": "3",
+    "title": "Following Friends' Choices",
+    "description": "Your career path should be based on your interests and abilities, not where your friends are going.",
+    "icon": "users"
+  },
+  {
+    "id": "4",
+    "title": "Not Considering Location",
+    "description": "College location impacts living expenses, internship opportunities, and quality of life. Factor this in your decision.",
+    "icon": "map-pin"
+  },
+  {
+    "id": "5",
+    "title": "Ignoring College Fees",
+    "description": "Overlooking the total cost including tuition, hostel, and other expenses can lead to financial stress later.",
+    "icon": "dollar-sign"
+  },
+  {
+    "id": "6",
+    "title": "Waiting Too Long to Decide",
+    "description": "Delaying your decision until the last minute may result in missing out on better opportunities.",
+    "icon": "clock"
+  }
+]
