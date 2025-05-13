@@ -133,10 +133,6 @@ async function main() {
       
       // Create sample seat distributions
       const categoryResults = await client.query('SELECT id, name FROM categories');
-      const categoryMap = categoryResults.rows.reduce((map, category) => {
-        map[category.name] = category.id;
-        return map;
-      }, {});
       
       for (const college of collegeResults.rows) {
         // Insert seat distribution
@@ -151,7 +147,10 @@ async function main() {
         const colors = ['#4C8BF5', '#FF5722', '#8BC34A', '#9C27B0'];
         const percentages = [50, 20, 15, 15];
         
-        for (let i = 0; i < categoryResults.rows.length; i++) {
+        // Make sure we don't exceed the available colors and percentages
+        const maxDetails = Math.min(categoryResults.rows.length, colors.length);
+        
+        for (let i = 0; i < maxDetails; i++) {
           const category = categoryResults.rows[i];
           await client.query(
             'INSERT INTO seat_distribution_details (seat_distribution_id, category_id, percentage, color) VALUES ($1, $2, $3, $4)',
