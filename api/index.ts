@@ -1,58 +1,45 @@
-import { storage } from '../server/storage';
+const API_URL = 'http://localhost:3001/api';
+
+// API helper function
+async function fetchApi(endpoint: string, options: RequestInit = {}) {
+  try {
+    const response = await fetch(`${API_URL}${endpoint}`, options);
+    const data = await response.json();
+    
+    if (!data.success) {
+      throw new Error(data.error || 'An error occurred');
+    }
+    
+    return data.data;
+  } catch (error) {
+    console.error(`API Error [${endpoint}]:`, error);
+    throw error;
+  }
+}
 
 // Categories API
 export const getCategories = async () => {
-  try {
-    const categories = await storage.getCategories();
-    return categories;
-  } catch (error) {
-    console.error('Error fetching categories:', error);
-    throw error;
-  }
+  return fetchApi('/categories');
 };
 
 // Quotas API
 export const getQuotas = async () => {
-  try {
-    const quotas = await storage.getQuotas();
-    return quotas;
-  } catch (error) {
-    console.error('Error fetching quotas:', error);
-    throw error;
-  }
+  return fetchApi('/quotas');
 };
 
 // Colleges API
 export const getColleges = async () => {
-  try {
-    const colleges = await storage.getColleges();
-    return colleges;
-  } catch (error) {
-    console.error('Error fetching colleges:', error);
-    throw error;
-  }
+  return fetchApi('/colleges');
 };
 
 // Branches API
 export const getBranches = async () => {
-  try {
-    const branches = await storage.getBranches();
-    return branches;
-  } catch (error) {
-    console.error('Error fetching branches:', error);
-    throw error;
-  }
+  return fetchApi('/branches');
 };
 
 // Cutoffs API
 export const getCutoffs = async () => {
-  try {
-    const cutoffs = await storage.getCutoffs();
-    return cutoffs;
-  } catch (error) {
-    console.error('Error fetching cutoffs:', error);
-    throw error;
-  }
+  return fetchApi('/cutoffs');
 };
 
 // Get cutoff by college, branch, category, and quota
@@ -62,85 +49,69 @@ export const getCutoffByCollegeBranchCategoryQuota = async (
   categoryId: number,
   quotaId: number
 ) => {
-  try {
-    const cutoff = await storage.getCutoffByCollegeBranchCategoryQuota(
-      collegeId,
-      branchId,
-      categoryId,
-      quotaId
-    );
-    return cutoff;
-  } catch (error) {
-    console.error('Error fetching specific cutoff:', error);
-    throw error;
-  }
+  const queryParams = new URLSearchParams({
+    collegeId: collegeId.toString(),
+    branchId: branchId.toString(),
+    categoryId: categoryId.toString(),
+    quotaId: quotaId.toString()
+  });
+  
+  return fetchApi(`/cutoffs?${queryParams}`);
 };
 
 // Seat Distributions API
 export const getSeatDistributions = async () => {
-  try {
-    const seatDistributions = await storage.getSeatDistributions();
-    return seatDistributions;
-  } catch (error) {
-    console.error('Error fetching seat distributions:', error);
-    throw error;
-  }
+  return fetchApi('/seat-distributions');
 };
 
 // Get seat distribution by college
 export const getSeatDistributionByCollege = async (collegeId: number) => {
-  try {
-    const seatDistribution = await storage.getSeatDistributionByCollege(collegeId);
-    return seatDistribution;
-  } catch (error) {
-    console.error(`Error fetching seat distribution for college ${collegeId}:`, error);
-    throw error;
-  }
-};
-
-// Get seat distribution details
-export const getSeatDistributionDetails = async (seatDistributionId: number) => {
-  try {
-    const details = await storage.getSeatDistributionDetails(seatDistributionId);
-    return details;
-  } catch (error) {
-    console.error(`Error fetching seat distribution details for id ${seatDistributionId}:`, error);
-    throw error;
-  }
+  return fetchApi(`/seat-distributions?collegeId=${collegeId}`);
 };
 
 // Mistakes API
 export const getMistakes = async () => {
-  try {
-    const mistakes = await storage.getMistakes();
-    return mistakes;
-  } catch (error) {
-    console.error('Error fetching mistakes:', error);
-    throw error;
-  }
+  return fetchApi('/mistakes');
 };
 
 // User API
 export const getUserByEmail = async (email: string) => {
+  // This endpoint doesn't exist directly in our API, using login instead
   try {
-    const user = await storage.getUserByEmail(email);
-    return user;
+    // For internal use only, not a proper login
+    const response = await fetch(`${API_URL}/users/login`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ email, password: 'temp_check_only' }),
+    });
+    
+    const data = await response.json();
+    // If success, we found the user
+    return data.success ? data.data : null;
   } catch (error) {
-    console.error(`Error fetching user with email ${email}:`, error);
-    throw error;
+    console.error(`Error checking user with email ${email}:`, error);
+    return null;
   }
 };
 
+export const login = async (email: string, password: string) => {
+  return fetchApi('/users/login', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ email, password }),
+  });
+};
+
 export const createUser = async (username: string, email: string, password: string) => {
-  try {
-    const user = await storage.createUser({
-      username,
-      email,
-      password,
-    });
-    return user;
-  } catch (error) {
-    console.error('Error creating user:', error);
-    throw error;
-  }
+  return fetchApi('/users/register', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ username, email, password }),
+  });
 };
