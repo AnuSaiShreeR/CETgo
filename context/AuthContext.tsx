@@ -1,10 +1,12 @@
 import React, { createContext, useState, useContext, ReactNode } from 'react';
+import { getUserByEmail } from '../api';
 
 type AuthContextType = {
   isLoggedIn: boolean;
   login: (email: string, password: string) => Promise<boolean>;
   logout: () => void;
   isLoading: boolean;
+  currentUser: { id: number; username: string; email: string } | null;
 };
 
 const AuthContext = createContext<AuthContextType>({
@@ -12,6 +14,7 @@ const AuthContext = createContext<AuthContextType>({
   login: async () => false,
   logout: () => {},
   isLoading: false,
+  currentUser: null,
 });
 
 export const useAuth = () => useContext(AuthContext);
@@ -23,20 +26,28 @@ interface AuthProviderProps {
 export const AuthProvider = ({ children }: AuthProviderProps) => {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [currentUser, setCurrentUser] = useState<{ id: number; username: string; email: string } | null>(null);
 
-  // Mock authentication
+  // Database authentication
   const login = async (email: string, password: string) => {
     setIsLoading(true);
     
     try {
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1000));
+      // Attempt to find user by email
+      const user = await getUserByEmail(email);
       
-      // Very simple validation
-      if (email && password && email.includes('@') && password.length >= 6) {
+      if (user && user.password === password) { // In a real app, use bcrypt to compare hashed passwords
         setIsLoggedIn(true);
+        setCurrentUser({
+          id: user.id,
+          username: user.username,
+          email: user.email
+        });
         return true;
       }
+      return false;
+    } catch (error) {
+      console.error('Login error:', error);
       return false;
     } finally {
       setIsLoading(false);
@@ -45,10 +56,11 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
 
   const logout = () => {
     setIsLoggedIn(false);
+    setCurrentUser(null);
   };
 
   return (
-    <AuthContext.Provider value={{ isLoggedIn, login, logout, isLoading }}>
+    <AuthContext.Provider value={{ isLoggedIn, login, logout, isLoading, currentUser }}>
       {children}
     </AuthContext.Provider>
   );

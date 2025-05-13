@@ -17,6 +17,7 @@ import Card from '../components/Card';
 import { COLORS, SPACING, TYPOGRAPHY, BORDER_RADIUS } from '../utils/theme';
 import { Feather } from '@expo/vector-icons';
 import { useAuth } from '../context/AuthContext';
+import { createUser } from '../api';
 
 type SignupScreenProps = {
   navigation: StackNavigationProp<RootStackParamList, 'Signup'>;
@@ -25,23 +26,34 @@ type SignupScreenProps = {
 const SignupScreen: React.FC<SignupScreenProps> = ({ navigation }) => {
   const { login, isLoading } = useAuth();
   const [email, setEmail] = useState('');
+  const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [isRegistering, setIsRegistering] = useState(false);
   const [errors, setErrors] = useState({
     email: '',
+    username: '',
     password: '',
     confirmPassword: ''
   });
 
   const validateInputs = () => {
     let valid = true;
-    const newErrors = { email: '', password: '', confirmPassword: '' };
+    const newErrors = { email: '', username: '', password: '', confirmPassword: '' };
 
     if (!email) {
       newErrors.email = 'Email is required';
       valid = false;
     } else if (!/\S+@\S+\.\S+/.test(email)) {
       newErrors.email = 'Email is invalid';
+      valid = false;
+    }
+    
+    if (!username) {
+      newErrors.username = 'Username is required';
+      valid = false;
+    } else if (username.length < 3) {
+      newErrors.username = 'Username must be at least 3 characters';
       valid = false;
     }
 
@@ -68,15 +80,30 @@ const SignupScreen: React.FC<SignupScreenProps> = ({ navigation }) => {
   const handleSignup = async () => {
     if (validateInputs()) {
       try {
-        // For this mock signup, we'll just call login directly
-        const success = await login(email, password);
-        if (success) {
-          Alert.alert('Success', 'Account created successfully!', [
-            { text: 'OK', onPress: () => navigation.navigate('Landing') }
-          ]);
+        setIsRegistering(true);
+        
+        // Create the user in the database
+        const user = await createUser(username, email, password);
+        
+        if (user) {
+          // Now that user is created, attempt to log them in
+          const success = await login(email, password);
+          
+          if (success) {
+            Alert.alert('Success', 'Account created successfully!', [
+              { text: 'OK', onPress: () => navigation.navigate('Landing') }
+            ]);
+          } else {
+            // User was created but login failed for some reason
+            Alert.alert('Account Created', 'Your account was created. Please login with your credentials.');
+            navigation.navigate('Login');
+          }
         }
       } catch (error) {
-        Alert.alert('Error', 'Failed to create account. Please try again.');
+        console.error('Registration error:', error);
+        Alert.alert('Error', 'Failed to create account. The email might already be in use.');
+      } finally {
+        setIsRegistering(false);
       }
     }
   };
@@ -109,6 +136,16 @@ const SignupScreen: React.FC<SignupScreenProps> = ({ navigation }) => {
             />
             
             <Input
+              label="Username"
+              placeholder="Enter a username"
+              value={username}
+              onChangeText={setUsername}
+              autoCapitalize="none"
+              leftIcon="user"
+              error={errors.username}
+            />
+            
+            <Input
               label="Password"
               placeholder="Enter your password"
               value={password}
@@ -131,7 +168,7 @@ const SignupScreen: React.FC<SignupScreenProps> = ({ navigation }) => {
             <Button
               title="SIGN UP"
               onPress={handleSignup}
-              isLoading={isLoading}
+              isLoading={isLoading || isRegistering}
               style={styles.signUpButton}
             />
           </Card>
