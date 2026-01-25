@@ -1,5 +1,6 @@
 import React, { createContext, useState, useContext, ReactNode } from 'react';
 import { getUserByEmail } from '../api';
+import { login as apiLogin } from '../api';
 
 type AuthContextType = {
   isLoggedIn: boolean;
@@ -29,30 +30,29 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
   const [currentUser, setCurrentUser] = useState<{ id: number; username: string; email: string } | null>(null);
 
   // Database authentication
-  const login = async (email: string, password: string) => {
-    setIsLoading(true);
-    
-    try {
-      // Attempt to find user by email
-      const user = await getUserByEmail(email);
-      
-      if (user && user.password === password) { // In a real app, use bcrypt to compare hashed passwords
-        setIsLoggedIn(true);
-        setCurrentUser({
-          id: user.id,
-          username: user.username,
-          email: user.email
-        });
-        return true;
-      }
+const login = async (email: string, password: string) => {
+  setIsLoading(true);
+  try {
+    console.log('🔐 Logging in with:', email);
+    const user = await apiLogin(email, password);
+    console.log('✅ API returned user:', user);
+
+    if (!user || !user.id) {
+      console.error('❌ Invalid credentials or user not found.');
       return false;
-    } catch (error) {
-      console.error('Login error:', error);
-      return false;
-    } finally {
-      setIsLoading(false);
     }
-  };
+
+    setIsLoggedIn(true);
+    setCurrentUser({ id: user.id, username: user.username, email: user.email });
+    return true;
+  } catch (error) {
+    console.error('Login error:', error);
+    return false;
+  } finally {
+    setIsLoading(false);
+  }
+};
+
 
   const logout = () => {
     setIsLoggedIn(false);

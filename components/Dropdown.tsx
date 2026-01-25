@@ -1,5 +1,6 @@
+// 
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { View, Text, StyleSheet } from 'react-native';
 import RNPickerSelect from 'react-native-picker-select';
 import { COLORS, BORDER_RADIUS, SPACING, TYPOGRAPHY } from '../utils/theme';
 import { Feather } from '@expo/vector-icons';
@@ -30,14 +31,19 @@ const Dropdown: React.FC<DropdownProps> = ({
 }) => {
   const [isFocused, setIsFocused] = useState(false);
 
+  // dynamic border color: grey when empty, black when selected
+  const borderColor = value ? COLORS.border : COLORS.grey;
+
   return (
     <View style={styles.container}>
       {label && <Text style={styles.label}>{label}</Text>}
+
       <View
         style={[
           styles.inputContainer,
-          isFocused && styles.focused,
-          error && styles.error,
+          { borderColor },            // override static grey border
+          isFocused && { borderColor: COLORS.border },
+          error && { borderColor: COLORS.error },
           disabled && styles.disabled,
         ]}
       >
@@ -46,12 +52,12 @@ const Dropdown: React.FC<DropdownProps> = ({
           items={options}
           value={value}
           placeholder={{ label: placeholder, value: null }}
+          useNativeAndroidPickerStyle={false}
           style={{
             inputIOS: styles.input,
             inputAndroid: styles.input,
             placeholder: styles.placeholder,
           }}
-          useNativeAndroidPickerStyle={false}
           Icon={() => (
             <Feather
               name="chevron-down"
@@ -65,6 +71,7 @@ const Dropdown: React.FC<DropdownProps> = ({
           disabled={disabled}
         />
       </View>
+
       {error && <Text style={styles.errorText}>{error}</Text>}
     </View>
   );
@@ -83,7 +90,6 @@ const styles = StyleSheet.create({
   },
   inputContainer: {
     borderWidth: 1,
-    borderColor: COLORS.border,
     borderRadius: BORDER_RADIUS.md,
     backgroundColor: COLORS.cardBackground,
     height: 48,
@@ -93,23 +99,18 @@ const styles = StyleSheet.create({
     fontSize: TYPOGRAPHY.fontSize.md,
     paddingHorizontal: SPACING.md,
     paddingVertical: SPACING.sm,
-    color: COLORS.text,
+    color: COLORS.textDark,
   },
   placeholder: {
     color: COLORS.textLight,
   },
   icon: {
-    padding: SPACING.md,
-    position: 'absolute',
-    right: 0,
-    top: 12,
-  },
-  focused: {
-    borderColor: COLORS.primary,
-  },
-  error: {
-    borderColor: COLORS.error,
-  },
+  position: 'absolute',
+  right: SPACING.sm * 0.5,  
+  top: SPACING.xs,        
+  padding: SPACING.xs,    
+},
+
   errorText: {
     color: COLORS.error,
     fontSize: TYPOGRAPHY.fontSize.sm,

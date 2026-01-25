@@ -4,9 +4,9 @@
     "slug": "cetgo",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./generated-icon.png",
+    "icon": "./assets/cetgo2.png",
     "splash": {
-      "image": "./generated-icon.png",
+      "image": "./assets/cetgo2.png",
       "resizeMode": "contain",
       "backgroundColor": "#F8FAFC"
     },
@@ -14,19 +14,19 @@
       "fallbackToCacheTimeout": 0
     },
     "assetBundlePatterns": [
-      "**/*"
+      "/*"
     ],
     "ios": {
       "supportsTablet": true
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./generated-icon.png",
+        "foregroundImage": "./assets/cetgo2.png",
         "backgroundColor": "#F8FAFC"
       }
     },
     "web": {
-      "favicon": "./generated-icon.png"
+      "favicon": "./assets/cetgo2.png"
     }
   }
 }

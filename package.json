@@ -1,8 +1,9 @@
 {
   "name": "workspace",
   "version": "1.0.0",
-  "main": "babel.config.js",
+  "main": "index.js",
   "scripts": {
+    "start": "cross-env NODE_ENV=development tsx server/api.ts",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
@@ -13,28 +14,39 @@
     "@expo/metro-runtime": "^5.0.4",
     "@expo/vector-icons": "^14.1.0",
     "@neondatabase/serverless": "^1.0.0",
+    "@react-native-masked-view/masked-view": "^0.3.2",
+    "@react-native-picker/picker": "^2.11.0",
+    "@react-navigation/drawer": "^7.3.12",
     "@react-navigation/native": "^7.1.9",
     "@react-navigation/stack": "^7.3.2",
     "@types/react": "~19.0.10",
     "@types/ws": "^8.18.1",
     "body-parser": "^2.2.0",
     "cors": "^2.8.5",
+    "cross-env": "^7.0.3",
     "drizzle-kit": "^0.31.1",
     "drizzle-orm": "^0.43.1",
     "expo": "^53.0.9",
+    "expo-status-bar": "^2.2.3",
     "express": "^5.1.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-native": "^0.79.2",
+    "react-native-dotenv": "^3.4.11",
     "react-native-gesture-handler": "~2.24.0",
     "react-native-picker-select": "^9.3.1",
+    "react-native-reanimated": "^3.17.5",
     "react-native-safe-area-context": "^5.4.0",
     "react-native-screens": "^4.10.0",
-    "react-native-svg": "^7.2.1",
-    "react-native-svg-charts": "^5.4.0",
+    "react-native-svg": "15.11.2",
+    "react-native-svg-charts": "5.4.0",
     "react-native-web": "^0.20.0",
     "react-navigation": "^5.0.0",
     "typescript": "^5.8.3",
     "ws": "^8.18.2"
+  },
+  "devDependencies": {
+    "dotenv": "^16.5.0",
+    "tsx": "^4.19.4"
   }
 }

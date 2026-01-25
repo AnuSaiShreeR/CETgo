@@ -1,12 +1,12 @@
 import React from 'react';
-import { View, Text, StyleSheet, Dimensions } from 'react-native';
+import { View, Text, StyleSheet } from 'react-native';
 import { PieChart as SVGPieChart } from 'react-native-svg-charts';
 import { Text as SVGText } from 'react-native-svg';
 import { COLORS, BORDER_RADIUS, SPACING, TYPOGRAPHY } from '../utils/theme';
 
 interface PieChartData {
   value: number;
-  svg: {
+  svg?: {
     fill: string;
   };
   key: string;
@@ -19,30 +19,40 @@ interface PieChartData {
 
 interface PieChartProps {
   data: PieChartData[];
+  colors?: string[];
   title?: string;
 }
 
-const PieChart: React.FC<PieChartProps> = ({ data, title }) => {
-  const Labels = ({ slices }: any) => {
-    return slices.map((slice: any, index: number) => {
-      const { pieCentroid, data } = slice;
+const PieChart: React.FC<PieChartProps> = ({ data, colors, title }) => {
+  // Merge incoming colors over the data.svg.fill
+  const chartData = data.map((d, i) => ({
+    ...d,
+    svg: {
+      fill: colors?.[i % colors.length] ?? d.svg?.fill ?? COLORS.primary,
+      ...d.svg,
+    },
+  }));
+
+  const Labels = ({ slices }: any) =>
+    slices.map((slice: any, index: number) => {
+      const { pieCentroid, data: sliceData } = slice;
       return (
         <SVGText
           key={`label-${index}`}
+
           x={pieCentroid[0]}
           y={pieCentroid[1]}
-          fill={'white'}
-          textAnchor={'middle'}
-          alignmentBaseline={'middle'}
+          fill="white"
+          textAnchor="middle"
+          alignmentBaseline="middle"
           fontSize={12}
-          fontWeight={'bold'}
-          stroke={'none'}
+          fontWeight="bold"
+          stroke="none"
         >
-          {data.value}%
+          {sliceData.value}%
         </SVGText>
       );
     });
-  };
 
   return (
     <View style={styles.container}>
@@ -51,18 +61,23 @@ const PieChart: React.FC<PieChartProps> = ({ data, title }) => {
         <SVGPieChart
           style={styles.chart}
           valueAccessor={({ item }) => item.value}
-          data={data}
+          data={chartData}
           spacing={0}
-          outerRadius={'95%'}
-          innerRadius={'40%'}
+          outerRadius="95%"
+          innerRadius="40%"
         >
           <Labels />
         </SVGPieChart>
       </View>
       <View style={styles.legendContainer}>
-        {data.map((item, index) => (
+        {chartData.map((item, index) => (
           <View key={index} style={styles.legendItem}>
-            <View style={[styles.legendColor, { backgroundColor: item.svg.fill }]} />
+            <View
+              style={[
+                styles.legendColor,
+                { backgroundColor: item.svg.fill },
+              ]}
+            />
             <Text style={styles.legendText}>{item.label}</Text>
           </View>
         ))}

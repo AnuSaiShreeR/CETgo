@@ -1,4 +1,4 @@
-import React from 'react';
+// import React from 'react';
 import { 
   StyleSheet, 
   View, 
@@ -6,14 +6,15 @@ import {
   Image, 
   SafeAreaView, 
   StatusBar,
-  Dimensions,
-  ImageBackground 
+  Dimensions
 } from 'react-native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RootStackParamList } from '../types';
 import Button from '../components/Button';
 import { COLORS, SPACING, TYPOGRAPHY } from '../utils/theme';
-import { Feather } from '@expo/vector-icons';
+
+// import your illustration here
+import BuildingIllustration from '../assets/building.png';
 
 type IndexScreenProps = {
   navigation: StackNavigationProp<RootStackParamList, 'Index'>;
@@ -21,44 +22,53 @@ type IndexScreenProps = {
 
 const { width, height } = Dimensions.get('window');
 
-const IndexScreen: React.FC<IndexScreenProps> = ({ navigation }) => {
-  return (
-    <SafeAreaView style={styles.container}>
-      <StatusBar barStyle="dark-content" />
-      <View style={styles.content}>
-        <View style={styles.imageContainer}>
-          <View style={styles.imageFrame}>
-            {/* Use SVG instead of image */}
-            <Feather name="activity" size={60} color={COLORS.primary} />
-            <Text style={styles.imageSubtitle}>CETgo</Text>
-          </View>
-        </View>
+const IndexScreen: React.FC<IndexScreenProps> = ({ navigation }) => (
+  <SafeAreaView style={styles.container}>
+    <StatusBar barStyle="dark-content" />
+    <View style={styles.content}>
+      
+      <View style={styles.imageContainer}>
+        {/* Background polygon shapes */}
+        <View style={styles.shapeMedium} />
+        <View style={styles.shapeDark} />
+        <View style={styles.shapeLight} />
         
-        <View style={styles.textContainer}>
-          <Text style={styles.title}>Welcome to CETgo</Text>
-          <Text style={styles.subtitle}>
-            Your complete guide to engineering colleges and courses in Karnataka.
-            Find the best fit for your KCET rank.
-          </Text>
-        </View>
-        
-        <View style={styles.buttonContainer}>
-          <Button
-            title="GET STARTED"
-            onPress={() => navigation.navigate('Landing')}
-            variant="primary"
-            size="large"
-          />
-        </View>
+
+        {/* Your building illustration */}
+        <Image
+          source={BuildingIllustration}
+          style={styles.image}
+          resizeMode="contain"
+        />
       </View>
-    </SafeAreaView>
-  );
-};
+
+      <View style={styles.textContainer}>
+        <Text style={styles.title}>Welcome to CETgo</Text>
+        <Text style={styles.subtitle}>
+          your premier guide to top engineering colleges, tailored to your CET results for the best future choices!
+        </Text>
+      </View>
+
+      <View style={styles.buttonContainer}>
+        <Button
+          title="GET STARTED"
+          onPress={() => navigation.navigate('Landing')}
+          variant="primary"
+          size="medium"
+        />
+      </View>
+    </View>
+  </SafeAreaView>
+);
+
+const SHAPE_SIZE_LARGE = width * 0.65;
+const SHAPE_SIZE_SMALL = width * 0.6;
+const IMAGE_SHIFT = width * 0.1; // adjust this 0.05 → more or less shift
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: COLORS.background,
+    backgroundColor: COLORS.background, // e.g. #F5F1EC
   },
   content: {
     flex: 1,
@@ -67,54 +77,73 @@ const styles = StyleSheet.create({
     paddingHorizontal: SPACING.xl,
   },
   imageContainer: {
+    width: width * 0.85,
     height: height * 0.4,
-    width: '100%',
+    marginBottom: SPACING.xl,
     justifyContent: 'center',
     alignItems: 'center',
+    position: 'relative',   // make sure this is here if you ever absolute-position the image
   },
-  imageFrame: {
-    width: width * 0.7,
-    height: width * 0.7,
+  
+  shapeMedium: {
+    position: 'absolute',
+    width: SHAPE_SIZE_SMALL,
+    height: SHAPE_SIZE_SMALL,
+    backgroundColor: '#577C8E', // darker blue
     borderRadius: 20,
-    backgroundColor: COLORS.cardBackground,
-    justifyContent: 'center',
-    alignItems: 'center',
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 3,
-    },
-    shadowOpacity: 0.1,
-    shadowRadius: 5,
-    elevation: 5,
+    transform: [{ rotate: '30deg' }],
+    bottom: SHAPE_SIZE_LARGE * 0.2,
+    right: SHAPE_SIZE_LARGE * 0.22,
   },
-  imageSubtitle: {
-    fontSize: TYPOGRAPHY.fontSize.xxl,
-    fontWeight: 'bold',
-    color: COLORS.primary,
-    marginTop: SPACING.md,
+  shapeLight: {
+    position: 'absolute',
+    width: SHAPE_SIZE_LARGE,
+    height: SHAPE_SIZE_LARGE,
+    backgroundColor: '#C7D9E5', // light blue
+    borderRadius: 20,
+    transform: [{ rotate: '45deg' }],
+    bottom: SHAPE_SIZE_LARGE * 0.12,
+    right: SHAPE_SIZE_LARGE * 0.07,
+    
+  },
+  shapeDark: {
+    position: 'absolute',
+    width: SHAPE_SIZE_SMALL,
+    height: SHAPE_SIZE_SMALL,
+    backgroundColor: '#2F4157', // light blue
+    borderRadius: 20,
+    transform: [{ rotate: '20deg' }],
+    bottom: SHAPE_SIZE_LARGE * 0.07,
+    right: SHAPE_SIZE_LARGE * 0.35,
+    
+  },
+  image: {
+    width: '100%',
+    height: '100%',
+    zIndex: 3, // ensure it sits above the shapes
+    marginLeft: IMAGE_SHIFT,
   },
   textContainer: {
-    marginTop: SPACING.xxl,
     alignItems: 'center',
+    paddingHorizontal: SPACING.lg,
   },
   title: {
-    fontSize: TYPOGRAPHY.fontSize.xxxl,
-    fontWeight: 'bold',
+    fontSize: TYPOGRAPHY.fontSize.xxxl, // e.g. 32
+    fontWeight: '700',
     color: COLORS.textDark,
     textAlign: 'center',
   },
   subtitle: {
-    fontSize: TYPOGRAPHY.fontSize.md,
+    marginTop: SPACING.md,
+    fontSize: TYPOGRAPHY.fontSize.md, // e.g. 16
+    lineHeight: 22,
     color: COLORS.textLight,
     textAlign: 'center',
-    marginTop: SPACING.md,
-    lineHeight: 22,
   },
   buttonContainer: {
     width: '100%',
     marginTop: SPACING.xxl,
-    paddingHorizontal: SPACING.lg,
+    paddingHorizontal: SPACING.sm,
   },
 });
 

@@ -1,13 +1,21 @@
+// 
 export const COLORS = {
   primary: '#3B82F6',
-  background: '#F8FAFC',
+  background: '#EEF0F6',
   cardBackground: '#FFFFFF',
   text: '#333333',
   textLight: '#666666',
   textDark: '#111111',
-  border: '#E5E7EB',
+  border: '#577C8E',
   error: '#EF4444',
   success: '#10B981',
+  landingpieprompt: '#F4EFEB',
+  white: '#FFFFFF',
+  grey: '#B6B9BF',
+  lightblue: '#C7D9E5',
+  darkblue: '#2f4157',
+  middleblue: '#57708e',
+  offwhite: '#f4efeb',
 };
 
 export const SPACING = {

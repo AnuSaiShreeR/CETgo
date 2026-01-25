@@ -1,3 +1,4 @@
+// 
 import React from 'react';
 import { 
   TouchableOpacity, 
@@ -38,7 +39,7 @@ const Button: React.FC<ButtonProps> = ({
     switch (variant) {
       case 'primary':
         buttonStyle = {
-          backgroundColor: COLORS.primary,
+          backgroundColor: '#2F4157',    // ← new primary color
         };
         break;
       case 'secondary':
@@ -94,7 +95,7 @@ const Button: React.FC<ButtonProps> = ({
     switch (variant) {
       case 'primary':
         textColorStyle = {
-          color: COLORS.cardBackground,
+          color: '#FFFFFF',             // ← white text on the new primary button
         };
         break;
       case 'secondary':
@@ -140,7 +141,7 @@ const Button: React.FC<ButtonProps> = ({
       {isLoading ? (
         <ActivityIndicator 
           size="small" 
-          color={variant === 'primary' ? COLORS.cardBackground : COLORS.primary} 
+          color={variant === 'primary' ? '#FFFFFF' : COLORS.primary} 
         />
       ) : (
         <Text style={[styles.text, getTextStyles(), textStyle]}>
@@ -153,7 +154,7 @@ const Button: React.FC<ButtonProps> = ({
 
 const styles = StyleSheet.create({
   button: {
-    borderRadius: BORDER_RADIUS.lg,
+    borderRadius: BORDER_RADIUS.xl,
     justifyContent: 'center',
     alignItems: 'center',
     flexDirection: 'row',

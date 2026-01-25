@@ -1,15 +1,23 @@
-const API_URL = 'http://localhost:3001/api';
+const API_URL = 'http://192.168.31.64:3001/api';
 
 // API helper function
 async function fetchApi(endpoint: string, options: RequestInit = {}) {
+  console.log(`➡️ Request: POST ${API_URL}${endpoint}`, 'body:', options.body);
+  
   try {
     const response = await fetch(`${API_URL}${endpoint}`, options);
-    const data = await response.json();
-    
-    if (!data.success) {
-      throw new Error(data.error || 'An error occurred');
-    }
-    
+    console.log(`⬅️ Response status:`, response.status);
+    const text = await response.text();
+    console.log(`⬅️ Raw response text:`, text);
+
+    // Parse the JSON from the text
+    const data = JSON.parse(text);
+
+if (!response.ok || !data.success) {
+  console.error('❌ API responded with failure:', data);
+  throw new Error(data.error || 'An error occurred');
+}
+
     return data.data;
   } catch (error) {
     console.error(`API Error [${endpoint}]:`, error);
@@ -97,6 +105,7 @@ export const getUserByEmail = async (email: string) => {
 };
 
 export const login = async (email: string, password: string) => {
+  console.log('🌐 [api.login] called with:', email, password);
   return fetchApi('/users/login', {
     method: 'POST',
     headers: {
@@ -105,6 +114,7 @@ export const login = async (email: string, password: string) => {
     body: JSON.stringify({ email, password }),
   });
 };
+
 
 export const createUser = async (username: string, email: string, password: string) => {
   return fetchApi('/users/register', {

@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import { 
   StyleSheet, 
@@ -15,7 +16,6 @@ import Input from '../components/Input';
 import Button from '../components/Button';
 import Card from '../components/Card';
 import { COLORS, SPACING, TYPOGRAPHY, BORDER_RADIUS } from '../utils/theme';
-import { Feather } from '@expo/vector-icons';
 import { useAuth } from '../context/AuthContext';
 
 type LoginScreenProps = {
@@ -26,10 +26,7 @@ const LoginScreen: React.FC<LoginScreenProps> = ({ navigation }) => {
   const { login, isLoading } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [errors, setErrors] = useState({
-    email: '',
-    password: ''
-  });
+  const [errors, setErrors] = useState({ email: '', password: '' });
 
   const validateInputs = () => {
     let valid = true;
@@ -59,7 +56,7 @@ const LoginScreen: React.FC<LoginScreenProps> = ({ navigation }) => {
     if (validateInputs()) {
       const success = await login(email, password);
       if (success) {
-        navigation.navigate('Landing');
+        navigation.replace('Landing');
       } else {
         Alert.alert('Login Failed', 'Invalid email or password. Please try again.');
       }
@@ -72,18 +69,27 @@ const LoginScreen: React.FC<LoginScreenProps> = ({ navigation }) => {
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       keyboardVerticalOffset={Platform.OS === 'ios' ? 64 : 0}
     >
+      {/* Background Circles */}
+      <View style={styles.backgroundContainer}>
+      <View style={styles.circleLeft} />
+      <View style={styles.circleRight} />
+      </View>
+
       <ScrollView 
         contentContainerStyle={styles.scrollContainer}
         showsVerticalScrollIndicator={false}
       >
         <View style={styles.content}>
-          <View style={styles.headerContainer}>
-            <Text style={styles.welcomeText}>Welcome</Text>
-          </View>
-          
-          <Card variant="elevated" style={styles.formCard}>
+          <Text style={styles.welcomeText}>Welcome</Text>
+
+          <Card variant="elevated" 
+          style={{
+            backgroundColor: 'transparent',
+            shadowColor: 'transparent',
+            elevation: 0,          
+            }}>
             <Input
-              label="Email"
+              
               placeholder="Enter your email"
               value={email}
               onChangeText={setEmail}
@@ -92,21 +98,18 @@ const LoginScreen: React.FC<LoginScreenProps> = ({ navigation }) => {
               leftIcon="mail"
               error={errors.email}
             />
-            
             <Input
-              label="Password"
+              
               placeholder="Enter your password"
               value={password}
               onChangeText={setPassword}
-              isPassword={true}
-              error={errors.password}
+              isPassword
               leftIcon="lock"
+              error={errors.password}
             />
-            
-            <TouchableOpacity style={styles.forgotPasswordContainer}>
+            <TouchableOpacity style={styles.forgotPasswordContainer} activeOpacity={0.7}>
               <Text style={styles.forgotPasswordText}>Forgot Password?</Text>
             </TouchableOpacity>
-            
             <Button
               title="SIGN IN"
               onPress={handleLogin}
@@ -114,15 +117,14 @@ const LoginScreen: React.FC<LoginScreenProps> = ({ navigation }) => {
               style={styles.signInButton}
             />
           </Card>
-          
-          <View style={styles.signupContainer}>
-            <Text style={styles.signupText}>
-              Don't have an account? 
-            </Text>
-            <TouchableOpacity 
-              onPress={() => navigation.navigate('Signup')}
-              activeOpacity={0.7}
-            >
+
+          <Text style={styles.infoText}>
+            To unlock all the features and enjoy the full experience, just sign in when you're ready!
+          </Text>
+
+          <View style={styles.signupBar}>
+            <Text style={styles.signupPrompt}>Don't have an account?</Text>
+            <TouchableOpacity onPress={() => navigation.navigate('Signup')} activeOpacity={0.7}>
               <Text style={styles.signupLink}>SIGN UP</Text>
             </TouchableOpacity>
           </View>
@@ -135,27 +137,59 @@ const LoginScreen: React.FC<LoginScreenProps> = ({ navigation }) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: COLORS.background,
+    backgroundColor: COLORS.white,
+    position: 'relative',
+  },
+  backgroundContainer: {
+    position: 'absolute',
+    width: '100%',
+    height: 250,
+    top: 0,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+  circleLeft: {
+    position: 'absolute',
+    width: 360,
+    height: 360,
+    borderRadius: 250,
+    backgroundColor: COLORS.middleblue,
+    marginLeft: -100,
+    marginTop: -150,
+    zIndex: 0,           // <-- draws above anything with lower zIndex
+  
+  },
+  circleRight: {
+    position: 'absolute',
+    width: 310,
+    height: 310,
+    borderRadius: 200,
+    backgroundColor: COLORS.lightblue,
+    right: -100,
+    top: -120,
+    zIndex: 0,           // <-- sits behind circleLeft
+  
   },
   scrollContainer: {
     flexGrow: 1,
     paddingHorizontal: SPACING.lg,
-    paddingVertical: SPACING.xl,
+    paddingTop: 80,
+    paddingBottom: SPACING.xl,
   },
   content: {
     flex: 1,
-    justifyContent: 'center',
-  },
-  headerContainer: {
-    marginBottom: SPACING.xl,
+    justifyContent: 'flex-start',
   },
   welcomeText: {
     fontSize: TYPOGRAPHY.fontSize.xxxl,
     fontWeight: 'bold',
-    color: COLORS.textDark,
+    color: COLORS.white,
+    marginBottom: 100,
+  
   },
   formCard: {
     padding: SPACING.lg,
+    borderRadius: BORDER_RADIUS.md,
     marginBottom: SPACING.xl,
   },
   forgotPasswordContainer: {
@@ -169,20 +203,38 @@ const styles = StyleSheet.create({
   },
   signInButton: {
     marginTop: SPACING.sm,
+    width: '100%',
+    paddingVertical: 15,
   },
-  signupContainer: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginTop: SPACING.lg,
+  infoText: {
+    fontSize: 15,
+    color: COLORS.textDark,
+    textAlign: 'center',
+    marginHorizontal: SPACING.md,
+    paddingVertical: 60,
   },
-  signupText: {
+ signupBar: {
+  position: 'absolute',
+  bottom: 0,         // how far below the bottom edge
+  width: 500,          // fixed width
+  left: '50%',         // start at horizontal center of screen
+  transform: [
+    { translateX: -250 }  // shift back by half the width
+  ],
+  backgroundColor: COLORS.middleblue,
+  paddingVertical: SPACING.md,
+  flexDirection: 'row',
+  justifyContent: 'center',
+  alignItems: 'center',
+},
+
+  signupPrompt: {
     fontSize: TYPOGRAPHY.fontSize.md,
-    color: COLORS.textLight,
+    color: COLORS.white,
   },
   signupLink: {
     fontSize: TYPOGRAPHY.fontSize.md,
-    color: COLORS.primary,
+    color: '#1e1e1e',
     fontWeight: 'bold',
     marginLeft: SPACING.xs,
   },
