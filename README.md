@@ -86,9 +86,9 @@ This is the default and recommended mode for demos.
 git clone https://github.com/AnuSaiShreeR/CETgo.git
 cd CETgo
 2️⃣ Install Dependencies
-npm install
+npm install --legacy-peer-deps
 cd server
-npm install
+npm install --legacy-peer-deps
 3️⃣ Environment Setup
 Create the file:
 
