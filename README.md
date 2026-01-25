@@ -10,6 +10,17 @@ visual representation of seat distributions to support informed decision-making.
 
 ---
 
+## 🎨 UI / UX Design (Figma)
+
+The user interface was designed using Figma before development.
+
+🔗 Figma Design Link:  
+[https://figma.com/your-link-here](https://www.figma.com/design/9KMdNpSUlVLENJus3KM9FW/Untitled?node-id=0-338&t=z7Wxf2k4sNJ9RnmU-0
+)<img width="1142" height="905" alt="image" src="https://github.com/user-attachments/assets/721487c3-45a6-4bce-84b4-244f727f8cde" />
+
+
+---
+
 ## 📱 Demo Video
 
 ▶️ Watch Demo:  
