@@ -100,7 +100,7 @@ PORT=3001
 HOST=0.0.0.0
 4️⃣ Start Backend
 cd server
-npm run dev
+npm start
 5️⃣ Start Frontend
 Open a new terminal:
 
