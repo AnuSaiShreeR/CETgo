@@ -1,4 +1,9 @@
-const API_URL = 'http://192.168.31.64:3001/api';
+import Constants from 'expo-constants';
+
+const host =
+  Constants.expoConfig?.hostUri?.split(':').shift() || 'localhost';
+
+const API_URL = `http://${host}:3001/api`;
 
 // API helper function
 async function fetchApi(endpoint: string, options: RequestInit = {}) {
